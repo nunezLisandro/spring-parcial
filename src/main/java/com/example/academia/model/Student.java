@@ -14,6 +14,8 @@ public class Student {
 
     private String nombre;
     private String matricula;
+    private String apellido;
+    private String email;
 
     // 👇 Evita la recursión infinita al convertir a JSON
     @ManyToMany(mappedBy = "students")
@@ -29,6 +31,12 @@ public class Student {
 
     public String getMatricula() { return matricula; }
     public void setMatricula(String matricula) { this.matricula = matricula; }
+
+    public String getApellido() { return apellido; }
+    public void setApellido(String apellido) { this.apellido = apellido; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
     public Set<Course> getCourses() { return courses; }
     public void setCourses(Set<Course> courses) { this.courses = courses; }

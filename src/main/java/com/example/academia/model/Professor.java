@@ -1,7 +1,6 @@
 package com.example.academia.model;
 
 import jakarta.persistence.*;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -14,11 +13,11 @@ public class Professor {
 
     private String nombre;
     private String email;
+    private String apellido;
+    private String telefono;
 
-    // 🔹 Relación con cursos (un profesor dicta muchos cursos)
-    @OneToMany(mappedBy = "professor", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference // muestra cursos sin crear bucles infinitos
-    private Set<Course> courses = new HashSet<>();
+    // Si se necesita más adelante, la colección de cursos se puede añadir
+    // pero por ahora mantenemos la relación unidireccional desde Course -> Professor
 
     // 🔹 Constructor vacío
     public Professor() {}
@@ -27,6 +26,13 @@ public class Professor {
     public Professor(String nombre, String email) {
         this.nombre = nombre;
         this.email = email;
+    }
+
+    public Professor(String nombre, String apellido, String email, String telefono) {
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.email = email;
+        this.telefono = telefono;
     }
 
     // 🔹 Getters y Setters
@@ -39,6 +45,11 @@ public class Professor {
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
-    public Set<Course> getCourses() { return courses; }
-    public void setCourses(Set<Course> courses) { this.courses = courses; }
+    public String getApellido() { return apellido; }
+    public void setApellido(String apellido) { this.apellido = apellido; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    // No exponemos colección de cursos para evitar bidireccionalidad
 }

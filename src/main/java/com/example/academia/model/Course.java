@@ -2,7 +2,6 @@ package com.example.academia.model;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -14,11 +13,11 @@ public class Course {
     private Long id;
 
     private String nombre;
+    private String descripcion;
 
     // 🔹 Relación con el profesor
     @ManyToOne
     @JoinColumn(name = "professor_id")
-    @JsonBackReference // evita bucle cuando el profesor tiene cursos
     private Professor professor;
 
     // 🔹 Relación con los estudiantes
@@ -40,12 +39,21 @@ public class Course {
         this.professor = professor;
     }
 
+    public Course(String nombre, String descripcion, Professor professor) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.professor = professor;
+    }
+
     // 🔹 Getters y Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 
     public Professor getProfessor() { return professor; }
     public void setProfessor(Professor professor) { this.professor = professor; }
